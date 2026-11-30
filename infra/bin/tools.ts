@@ -4,6 +4,7 @@ import * as cdk from 'aws-cdk-lib';
 import { EcrStack } from '../lib/ecr-stack';
 import { LambdaStack } from '../lib/lambda-stack';
 import { CloudFrontStack } from '../lib/cloudfront-stack';
+import { GitHubActionsStack } from '../lib/github-actions-stack';
 
 const app = new cdk.App();
 
@@ -61,5 +62,12 @@ const cloudFrontStack = new CloudFrontStack(app, `NagiyuToolsCloudFront${envSuff
 
 // CloudFront は Lambda に依存
 cloudFrontStack.addDependency(lambdaStack);
+
+// このリポジトリの GitHub Actions 用のロール。ほかのスタックとは独立していて、最初の 1 回は画面から作る
+new GitHubActionsStack(app, `NagiyuToolsGitHubActions${envSuffix}`, {
+  environment: env as 'dev' | 'prod',
+  env: stackEnv,
+  description: `Tools GitHub Actions Roles Stack - ${env} (IAM roles for nagiyu/nagiyu-tools)`,
+});
 
 app.synth();
