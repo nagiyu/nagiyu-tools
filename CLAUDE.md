@@ -7,4 +7,6 @@
 
 ## このリポジトリ固有のこと
 
-<!-- このリポジトリ固有のことを書く。運用ルールは nagiyu-platform に置き、ここには書かない -->
+- tools のサービスを持つ。中身は nagiyu-platform の `services/tools`・`infra/tools`・`docs/services/tools` から移したもの
+- `docs/` の文書は frontmatter の `sources` と `sources_hash` で出典を持ち、PR で `.github/workflows/docs-sources.yml` が検査する。`sources` のコードを変えて落ちたら、文書の本文が今のコードと合っているかを見直してから、コメントに出るハッシュを `sources_hash` に書く
+- `infra/` は CDK のアプリで、ルートとは別の npm プロジェクト。`npm ci` と各 script は `infra/` で行う
