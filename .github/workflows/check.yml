@@ -1,6 +1,7 @@
 name: check
 
-# develop と master に入る前に、アプリの lint・整形・テスト・ビルドと、Docker のビルドと、E2E を確かめる
+# develop と master に入る前に、アプリの lint・整形・テスト・ビルドと、Docker のビルドと、E2E を確かめる。
+# infra/ は別の npm プロジェクトなので、ジョブを分けて、lint・整形・ビルドと CDK のテンプレートが合成できるかを確かめる
 on:
   pull_request:
     branches: [develop, master]
@@ -39,6 +40,34 @@ jobs:
         run: npm run test:coverage
       - if: success() || failure()
         run: npm run build
+
+  infra:
+    runs-on: ubuntu-latest
+
+    container:
+      image: ghcr.io/nagiyu/nagiyu-platform/ci:base-v3
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: infra
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      # ビルド後の dist/ を prettier が拾って落ちるため、ビルドより前に流す
+      - run: npm run lint
+      - if: success() || failure()
+        run: npm run format:check
+      - if: success() || failure()
+        run: npm run build
+      # AWS の認証なしで合成できる。Lambda のスタックは IMAGE_TAG が無いと合成できないが、合成だけで実在のイメージは参照しないため、ダミーを渡す
+      - if: success() || failure()
+        env:
+          IMAGE_TAG: synth
+        run: |
+          npm run synth -- --context env=dev --quiet
+          npm run synth -- --context env=prod --quiet
 
   docker-build:
     runs-on: ubuntu-latest
