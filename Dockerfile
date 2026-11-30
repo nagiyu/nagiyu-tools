@@ -9,11 +9,8 @@ WORKDIR /app
 ARG APP_VERSION=1.0.0
 ENV APP_VERSION=${APP_VERSION}
 
-# アプリのビルドに要るファイルをコピー
-COPY package*.json ./
-COPY next.config.ts tsconfig.json ./
-COPY src ./src/
-COPY public ./public/
+# アプリのファイルをコピー (.dockerignore で外したものを除く)
+COPY . .
 
 # 依存関係をインストール（ソースコード存在下で実行）
 RUN npm ci

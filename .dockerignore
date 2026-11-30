@@ -37,3 +37,8 @@ next-env.d.ts
 .git
 .gitignore
 README.md
+
+# アプリのビルドに使わない、このリポジトリのほかの部分
+/infra
+/docs
+/.github
