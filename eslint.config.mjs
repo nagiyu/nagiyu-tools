@@ -9,4 +9,6 @@ export default defineConfig([
   noRestrictedMui,
   // next-pwa が生成するファイルは lint 対象外
   globalIgnores(['public/sw.js', 'public/workbox-*.js']),
+  // infra/ は別の npm プロジェクトで、lint は infra 側が行う
+  globalIgnores(['infra/']),
 ]);
