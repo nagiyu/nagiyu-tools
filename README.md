@@ -1,39 +1,31 @@
-<!-- nagiyu-template から作ったリポジトリの README の雛形。リポジトリ名と説明を書き換えて使う -->
+# nagiyu-tools
 
-# リポジトリ名
-
-<!-- このリポジトリが何かを書く -->
+Tools は、日常で使う小さなツール (JSON 整形、エンコード、乗り換え案内の整形など) を 1 か所に集め、ブラウザの中で完結させるサービス。目的と要件は [`docs/`](./docs/) にある。
 
 運用ルール・skill・agent・docs の正本は [nagiyu-platform](https://github.com/nagiyu/nagiyu-platform) にある。
 
-## 作った直後にやること
+## 構成
 
-<!-- やり終えたら、この節は消す -->
+| 場所 | 中身 |
+|---|---|
+| ルート | Next.js のアプリ (`@nagiyu/tools`) |
+| `infra/` | AWS CDK のアプリ。ルートとは別の npm プロジェクト |
+| `docs/` | 要件と仕様 |
 
-### テンプレートから作るとき
+## 開発
 
-- 「Include all branches」はオフのままにする。オンにすると、ブランチどうしの履歴がつながらず、`develop` から `master` への PR を作れなくなる
-- 作ったら、`develop` から `master` を切る
+```sh
+npm ci
+npm run dev            # next dev
+npm run test:coverage  # カバレッジが 80% を下回ると失敗する
+npm run test:e2e
+npm run lint
+npm run format:check
+```
 
-### GitHub の設定
+`infra/` は `infra/` の中で `npm ci` してから、各 script を使う。
 
-- Settings → General
-  - Default branch を `develop` にする
-  - Pull Requests → Automatically delete head branches を ON にする
-- Settings → Rules → Rulesets で、ブランチの保護を設定する
-
-### ファイル
-
-- `README.md` の、リポジトリ名と説明を書き換える
-- `CLAUDE.md` の「このリポジトリ固有のこと」を埋める
-- `CODEOWNERS` を見直す
-- 必要に応じて、`.github/pull_request_template.md` にそのリポジトリ向けの項目を足す
-
-## ブランチとリリース
-
-- 既定のブランチは `develop`。作業ブランチから `develop` へ PR で入れる
-- リリースがあるリポジトリは、`develop` から `release/vX.Y.Z` を切って版を上げ、`master` へ PR を出す。`master` に入ったら、版が変わったものをリリースする
-- 考え方は nagiyu-platform の [ブランチの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/branching.md) と同じ
+PR では `.github/workflows/check.yml` が検査を流す。
 
 ## ライセンス
 
