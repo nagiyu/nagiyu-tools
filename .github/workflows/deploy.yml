@@ -1,0 +1,240 @@
+name: deploy
+
+# tools を AWS の dev か prod へデプロイする。
+# 今は手で起動するときだけ動く。差分を見るだけ (diff) か、デプロイまで行う (deploy) かを選ぶ。
+# どちらでも、先に cdk diff で何が変わるかをログに残す
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'デプロイ先の環境'
+        required: true
+        type: choice
+        options:
+          - dev
+          - prod
+      mode:
+        description: 'diff: 差分を見るだけ / deploy: デプロイまで行う'
+        required: true
+        type: choice
+        default: diff
+        options:
+          - diff
+          - deploy
+
+permissions:
+  contents: read
+  # GitHub の OIDC で AWS のロールを引き受けるため
+  id-token: write
+
+env:
+  AWS_REGION: us-east-1
+  ENVIRONMENT: ${{ inputs.environment }}
+  STACK_SUFFIX: ${{ inputs.environment == 'prod' && 'Prod' || 'Dev' }}
+  # push するタグと CDK が指すタグを同じ値にするため、全ジョブで共有する。
+  # CDK はどのスタックを扱うときもアプリ全体を合成するので、diff と ECR だけの deploy にも要る
+  IMAGE_TAG: ${{ github.sha }}
+
+# 同じ環境のスタックを同時に更新しない。CDK のデプロイを途中で止めるとスタックが更新中のまま残るので、
+# 実行中の run は完走させ、待機中は最新の run だけを残す
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    # ロール nagiyu-tools-github-actions-{env} は、同じ名前の Environment のジョブだけが引き受けられる
+    environment: ${{ inputs.environment }}
+
+    # 検査と同じ実行環境でビルドとデプロイを行うため、共通イメージの上で動かす。docker のデーモンはランナーのものを使う
+    container:
+      image: ghcr.io/nagiyu/nagiyu-platform/ci:base-v3
+
+    # コンテナのジョブでは run の既定のシェルが sh になり、bash の構文が通らない
+    defaults:
+      run:
+        shell: bash
+
+    outputs:
+      app-version: ${{ steps.get-version.outputs.app-version }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get version from package.json
+        id: get-version
+        run: echo "app-version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+        working-directory: infra
+      - run: npm run build
+        working-directory: infra
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # cdk diff は、スタックを指定しなければ全部のスタックを比べる
+      - name: Diff all stacks
+        working-directory: infra
+        env:
+          APP_VERSION: ${{ steps.get-version.outputs.app-version }}
+        run: npm run cdk -- diff --context env="$ENVIRONMENT"
+
+  infrastructure-ecr:
+    needs: diff
+    if: inputs.mode == 'deploy'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+
+    container:
+      image: ghcr.io/nagiyu/nagiyu-platform/ci:base-v3
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+        working-directory: infra
+      - run: npm run build
+        working-directory: infra
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy ECR stack
+        working-directory: infra
+        run: |
+          npm run cdk -- deploy "NagiyuToolsEcr${STACK_SUFFIX}" \
+            --context env="$ENVIRONMENT" \
+            --require-approval never
+
+  build:
+    needs: [diff, infrastructure-ecr]
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+
+    container:
+      image: ghcr.io/nagiyu/nagiyu-platform/ci:base-v3
+
+    defaults:
+      run:
+        shell: bash
+
+    outputs:
+      image-uri: ${{ steps.push.outputs.image-uri }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get ECR repository from CDK stack
+        id: ecr
+        uses: nagiyu/nagiyu-workflows/.github/actions/get-stack-output@v0.5.0
+        with:
+          stack-name: NagiyuToolsEcr${{ env.STACK_SUFFIX }}
+          output-key: RepositoryUri
+          region: ${{ env.AWS_REGION }}
+
+      - name: Build and push Docker image
+        id: push
+        uses: nagiyu/nagiyu-workflows/.github/actions/push-ecr-image@v0.5.0
+        with:
+          repository-uri: ${{ steps.ecr.outputs.value }}
+          dockerfile: Dockerfile
+          build-args: APP_VERSION=${{ needs.diff.outputs.app-version }}
+          tags: |
+            ${{ env.IMAGE_TAG }}
+
+  infrastructure-app:
+    needs: [diff, build]
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+
+    container:
+      image: ghcr.io/nagiyu/nagiyu-platform/ci:base-v3
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+        working-directory: infra
+      - run: npm run build
+        working-directory: infra
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # ロールのスタックは、このジョブが引き受けているロールを持つ。更新に失敗しても Lambda と CloudFront の反映を止めないよう、最後に置く
+      - name: Deploy Lambda, CloudFront and GitHub Actions roles stacks
+        working-directory: infra
+        env:
+          APP_VERSION: ${{ needs.diff.outputs.app-version }}
+        run: |
+          npm run cdk -- deploy \
+            "NagiyuToolsLambda${STACK_SUFFIX}" \
+            "NagiyuToolsCloudFront${STACK_SUFFIX}" \
+            "NagiyuToolsGitHubActions${STACK_SUFFIX}" \
+            --context env="$ENVIRONMENT" \
+            --require-approval never
+
+  verify:
+    needs: [diff, build, infrastructure-app]
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+
+    container:
+      image: ghcr.io/nagiyu/nagiyu-platform/ci:base-v3
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Get CloudFront domain
+        id: cloudfront
+        uses: nagiyu/nagiyu-workflows/.github/actions/get-stack-output@v0.5.0
+        with:
+          stack-name: NagiyuToolsCloudFront${{ env.STACK_SUFFIX }}
+          output-key: DistributionDomainName
+          region: ${{ env.AWS_REGION }}
+
+      - name: Health check
+        uses: nagiyu/nagiyu-workflows/.github/actions/health-check@v0.5.0
+        with:
+          base-url: https://${{ steps.cloudfront.outputs.value }}
+
+      - name: Write deployment summary
+        env:
+          APP_VERSION: ${{ needs.diff.outputs.app-version }}
+          IMAGE_URI: ${{ needs.build.outputs.image-uri }}
+          CF_DOMAIN: ${{ steps.cloudfront.outputs.value }}
+        run: |
+          {
+            echo "## Deployment Summary"
+            echo ""
+            echo "- **Environment**: $ENVIRONMENT"
+            echo "- **App Version**: $APP_VERSION"
+            echo "- **Image**: \`$IMAGE_URI\`"
+            echo "- **CloudFront Domain**: $CF_DOMAIN"
+          } >> "$GITHUB_STEP_SUMMARY"
