@@ -4,7 +4,7 @@ sources:
   - infra/lib/cloudfront-stack.ts
   - infra/lib/github-actions-stack.ts
   - .github/workflows/deploy.yml
-sources_hash: f34deb5a11d8efe6c7c4597d14ec337762a96893d066c7a01aac744299eee15d
+sources_hash: df99e18587400b7c67147c5cdf79b70eda0b12d94557c10bdd9f6627b70d3a59
 ---
 
 # Tools のデプロイ先
@@ -40,7 +40,7 @@ CloudFront のスタックは `us-east-1` に固定する (CloudFront の制約)
 | 権限 | 使うところ |
 |---|---|
 | CDK の bootstrap のロール (`cdk-hnb659fds-*`) の引き受け | `cdk diff` と `cdk deploy` |
-| `nagiyu-tools-ecr-{env}` への push と、ECR のログイン | イメージの push |
+| `nagiyu-tools-ecr-{env}` への push (push の最後に確かめるマニフェストの読み取りを含む) と、ECR のログイン | イメージの push |
 | `NagiyuTools*` のスタックの `cloudformation:DescribeStacks` | スタックの出力の読み取り |
 | public ECR のログイン | イメージのビルド (ベースイメージの pull) |
 
@@ -59,7 +59,7 @@ CloudFront のスタックは `us-east-1` に固定する (CloudFront の制約)
 
 ```mermaid
 flowchart TD
-    A[diff<br/>全スタックの差分] --> B[infrastructure-ecr<br/>ECR]
+    A[diff<br/>全スタックの差分] --> B[infrastructure-ecr<br/>ロール + ECR]
     B --> C[build<br/>イメージ]
     C --> D[infrastructure-app<br/>Lambda + CloudFront + ロール]
     D --> E[verify<br/>ヘルスチェック]
@@ -68,9 +68,9 @@ flowchart TD
 | ジョブ | 内容 |
 |---|---|
 | `diff` | 全スタックの `cdk diff` をログに残す。`diff` を選んだときは、ここで終わる |
-| `infrastructure-ecr` | `NagiyuToolsEcr{Env}` をデプロイする |
+| `infrastructure-ecr` | `NagiyuToolsGitHubActions{Env}` と `NagiyuToolsEcr{Env}` をデプロイする。ロールに足した権限が、同じ実行の後続のジョブから効くよう、ロールのスタックを先に置く |
 | `build` | ECR のスタックの出力からリポジトリを取り出し、イメージをビルドして push する |
-| `infrastructure-app` | `NagiyuToolsLambda{Env}`、`NagiyuToolsCloudFront{Env}`、`NagiyuToolsGitHubActions{Env}` をデプロイする。ロールのスタックは、このジョブが使っているロールを持つので最後に置く |
+| `infrastructure-app` | `NagiyuToolsLambda{Env}` と `NagiyuToolsCloudFront{Env}` をデプロイする |
 | `verify` | CloudFront のスタックの出力からディストリビューションのドメイン名を取り出し、そのドメインの `/api/health` が 200 を返すまで確かめる |
 
 CloudFront のキャッシュ削除は行わない。
