@@ -108,10 +108,13 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Deploy ECR stack
+      # ロールのスタックを先にデプロイする。権限を足したとき、同じ run の後続のジョブ (イメージの push など) から効かせるため
+      - name: Deploy GitHub Actions roles and ECR stacks
         working-directory: infra
         run: |
-          npm run cdk -- deploy "NagiyuToolsEcr${STACK_SUFFIX}" \
+          npm run cdk -- deploy \
+            "NagiyuToolsGitHubActions${STACK_SUFFIX}" \
+            "NagiyuToolsEcr${STACK_SUFFIX}" \
             --context env="$ENVIRONMENT" \
             --require-approval never
 
@@ -180,8 +183,7 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      # ロールのスタックは、このジョブが引き受けているロールを持つ。更新に失敗しても Lambda と CloudFront の反映を止めないよう、最後に置く
-      - name: Deploy Lambda, CloudFront and GitHub Actions roles stacks
+      - name: Deploy Lambda and CloudFront stacks
         working-directory: infra
         env:
           APP_VERSION: ${{ needs.diff.outputs.app-version }}
@@ -189,7 +191,6 @@ jobs:
           npm run cdk -- deploy \
             "NagiyuToolsLambda${STACK_SUFFIX}" \
             "NagiyuToolsCloudFront${STACK_SUFFIX}" \
-            "NagiyuToolsGitHubActions${STACK_SUFFIX}" \
             --context env="$ENVIRONMENT" \
             --require-approval never
 

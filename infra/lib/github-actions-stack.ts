@@ -52,8 +52,10 @@ export class GitHubActionsStack extends cdk.Stack {
           resources: ['*'],
         }),
         new iam.PolicyStatement({
+          // docker push は、層を上げたあとにマニフェストを HEAD で確かめるため、BatchGetImage も要る
           actions: [
             'ecr:BatchCheckLayerAvailability',
+            'ecr:BatchGetImage',
             'ecr:InitiateLayerUpload',
             'ecr:UploadLayerPart',
             'ecr:CompleteLayerUpload',
