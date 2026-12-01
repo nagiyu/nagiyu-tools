@@ -27,6 +27,13 @@ npm run format:check
 
 PR では `.github/workflows/check.yml` が検査を流す。
 
+## ブランチとリリース
+
+進め方は nagiyu-platform の [ブランチの規約](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/rules/branching.md) のとおり。このリポジトリで違う点だけを書く。
+
+- 版は、ルートの `package.json` の `version` (`@nagiyu/tools`) で持つ。`release/vX.Y.Z` の `X.Y.Z` はこの版にそろえる
+- develop と `integration/**` に入ると dev へ、master に入ると prod へ、`.github/workflows/deploy.yml` がデプロイする
+
 ## ライセンス
 
 MIT と Apache-2.0 のどちらかを選んで使える (`MIT OR Apache-2.0`)。
