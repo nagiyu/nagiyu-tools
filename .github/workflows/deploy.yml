@@ -166,7 +166,7 @@ jobs:
 
       - name: Get ECR repository from CDK stack
         id: ecr
-        uses: nagiyu/nagiyu-workflows/.github/actions/get-stack-output@v0.5.0
+        uses: nagiyu/nagiyu-workflows/.github/actions/get-stack-output@v0.7.0
         with:
           stack-name: NagiyuToolsEcr${{ env.STACK_SUFFIX }}
           output-key: RepositoryUri
@@ -174,7 +174,7 @@ jobs:
 
       - name: Build and push Docker image
         id: push
-        uses: nagiyu/nagiyu-workflows/.github/actions/push-ecr-image@v0.5.0
+        uses: nagiyu/nagiyu-workflows/.github/actions/push-ecr-image@v0.7.0
         with:
           repository-uri: ${{ steps.ecr.outputs.value }}
           dockerfile: Dockerfile
@@ -237,14 +237,14 @@ jobs:
 
       - name: Get CloudFront domain
         id: cloudfront
-        uses: nagiyu/nagiyu-workflows/.github/actions/get-stack-output@v0.5.0
+        uses: nagiyu/nagiyu-workflows/.github/actions/get-stack-output@v0.7.0
         with:
           stack-name: NagiyuToolsCloudFront${{ env.STACK_SUFFIX }}
           output-key: DistributionDomainName
           region: ${{ env.AWS_REGION }}
 
       - name: Health check
-        uses: nagiyu/nagiyu-workflows/.github/actions/health-check@v0.5.0
+        uses: nagiyu/nagiyu-workflows/.github/actions/health-check@v0.7.0
         with:
           base-url: https://${{ steps.cloudfront.outputs.value }}
 

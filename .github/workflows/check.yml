@@ -98,7 +98,7 @@ jobs:
           role-to-assume: ${{ vars.AWS_PR_ROLE_ARN }}
           aws-region: us-east-1
 
-      - uses: nagiyu/nagiyu-workflows/.github/actions/build-docker-image@v0.5.0
+      - uses: nagiyu/nagiyu-workflows/.github/actions/build-docker-image@v0.7.0
         with:
           dockerfile: Dockerfile
           image-tag: tools-check
