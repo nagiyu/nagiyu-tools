@@ -30,7 +30,11 @@ description: Tools の探索的テストの、サービスに固有の部分。�
 
 - 数十万文字の入力は value setter で流す。クリップボードを使うツールは permissions を許可する。
 - 初回の移行ダイアログは、`addInitScript` で `localStorage.setItem('tools-migration-dialog-shown', JSON.stringify('true'))` を入れると出ない。
-- Base64 と URL の画面は、モードの切り替えと変換のボタンが同じ表示名 (「エンコード」「デコード」)。変換のボタンは aria-label (`/^入力を/`) で取る。
+- Base64 と URL の画面は、モードの切り替えと変換のボタンが同じ表示名 (「エンコード」「デコード」)。変換のボタンは aria-label (`/^入力を/`) で取る。`/^入力/` だと「入力と出力をクリアする」にも当たる。
+- 入力欄と結果欄は `getByRole('textbox', { name: ..., exact: true })` で取る。`getByLabel('結果')` はコピーのボタンの aria-label にも当たり、`textarea[readonly]` は MUI が置く aria-hidden の影の textarea を拾う。
+- 探索担当を複数にするときは、同じディレクトリで `next dev` を 2 つ起動できない (後から起動したほうが「Another next dev server is already running.」で終わる)。2 体目からは、リポジトリを作業ディレクトリへコピーして起動する。`node_modules` は `cp -al` (ハードリンク) で写す。シンボリックリンクにすると、Turbopack が Next.js を見つけられずに 500 を返す。
+- HTTPS でない接続 (`crypto.subtle` が無い状態) は、`addInitScript` で `Object.defineProperty(crypto, 'subtle', { value: undefined })` として再現する。localhost 以外のホスト名で開くと、`next dev` ではハイドレーションされず、ボタンが押せない。
+- 通知バーは、操作の前のクリックで直前の通知が閉じる影響を受けて、すぐ消えることがある。操作の後 100ms と 500ms の両方で見る。取るときは timeout を短くする (無いと 30 秒待つ)。
 
 ### 勘所の足し方
 
