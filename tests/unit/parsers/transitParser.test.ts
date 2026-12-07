@@ -1,4 +1,4 @@
-import { parseTransitText, validateInput, ERROR_MESSAGES } from '../transitParser';
+import { parseTransitText, validateInput, ERROR_MESSAGES } from '@/lib/parsers/transitParser';
 
 describe('transitParser', () => {
   describe('validateInput', () => {
