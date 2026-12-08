@@ -11,7 +11,8 @@ Tools は、日常で使う小さなツール (JSON 整形、エンコード、�
 | ルート | Next.js のアプリ (`@nagiyu/tools`) |
 | `infra/` | AWS CDK のアプリ。ルートとは別の npm プロジェクト |
 | `capture/` | 画面の仕様 (`docs/specs/screen/`) に載せるスクリーンショットを撮る仕組み。ルートとは別の npm プロジェクト |
-| `docs/` | 要件と仕様 |
+| `docs-site/` | `docs/` を GitHub Pages に公開する VitePress のサイト。ルートとは別の npm プロジェクト |
+| `docs/` | 要件と仕様。置き方は `docs/layout.json` にある |
 | `.claude/skills/` | Claude のスキル。`exploratory-test` は探索的テストの、Tools に固有の部分 (起動の手順と勘所) |
 
 ## 開発
@@ -27,7 +28,7 @@ npm run format:check
 
 `infra/` は `infra/` の中で `npm ci` してから、各 script を使う。
 
-`capture/` も同じく、`capture/` の中で `npm ci` してから、各 script を使う (lint・format:check・test:coverage と、型の確かめの `npx tsc -p .`)。
+`capture/` と `docs-site/` も同じく、それぞれの中で `npm ci` してから、各 script を使う (lint・format:check・test:coverage と、型の確かめの `npx tsc -p .`。`docs-site/` は、サイトのビルドの `npm run build` も)。
 
 PR では `.github/workflows/check.yml` が検査を流す。
 
@@ -53,6 +54,18 @@ npm run capture -- --screen <画面>  # 画面を絞る (繰り返して複数�
 - ファイル名は `<画面>-<状態>-<端末>.png` で、画面の名前は `docs/specs/screen/` の文書の名前にそろえる
 - 同じ環境なら同じ画像になるよう、見た目を固定している。ブラウザの版やフォントが違うと、文字の幅が変わって、折り返しの位置がずれることがある。差分が出たら、画面を変えたせいか、環境のせいかを分けてから載せる
 - `@playwright/test` の版は、ルートと `capture/` のそれぞれで持つ。上げるときは両方をそろえる
+
+## docs のサイト
+
+`docs/` の文書は、`develop` と `integration/**` に入ると、`.github/workflows/docs-pages-deploy.yml` が `https://nagiyu.github.io/nagiyu-tools/` に公開する。手元で見るときは、`docs-site/` で依存を入れて開く。
+
+```sh
+cd docs-site
+npm ci
+npm run dev
+```
+
+文書は `docs/layout.json` の配置のどれかに置く。当たらない場所に置くと、PR の検査とサイトのビルドが落ちる。検査と公開の仕組みは `docs/specs/ci/docs.md` にある。
 
 ## ブランチとリリース
 
