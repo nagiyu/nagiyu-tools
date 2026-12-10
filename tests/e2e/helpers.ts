@@ -32,6 +32,30 @@ export async function waitForNetworkIdle(page: Page, timeout = 5000): Promise<vo
 }
 
 /**
+ * ダイアログの開くトランジションが終わり、不透明に描画されるまで待つ。
+ *
+ * MUI の Dialog はフェードインで開き、`toBeVisible()` は不透明度が 0 を超えた時点で成立する。
+ * その直後に axe を走らせると、半透明で淡くなった色を `color-contrast` が拾い、
+ * タイミング次第で違反になる。祖先を含めた実効の不透明度が 1 になるまで待ってから検査する。
+ *
+ * @param dialog - `role="dialog"` の要素の Locator
+ */
+export async function waitForDialogOpaque(dialog: Locator): Promise<void> {
+  await expect(dialog).toBeVisible();
+  await expect
+    .poll(() =>
+      dialog.evaluate((el) => {
+        let opacity = 1;
+        for (let node: Element | null = el; node; node = node.parentElement) {
+          opacity *= Number(getComputedStyle(node).opacity);
+        }
+        return opacity;
+      })
+    )
+    .toBe(1);
+}
+
+/**
  * Helper function to take screenshot with timestamp
  */
 export async function takeTimestampedScreenshot(page: Page, name: string): Promise<void> {

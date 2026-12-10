@@ -1,4 +1,4 @@
-import { test, expect, suppressMigrationDialog } from './helpers';
+import { test, expect, suppressMigrationDialog, waitForDialogOpaque } from './helpers';
 /**
  * chromium-mobile プロジェクトは `@nagiyu/playwright-config` 側で `serviceWorkers: 'block'` を
  * 設定済みだが、chromium-desktop / webkit-mobile は未設定という非対称がある。
@@ -288,9 +288,9 @@ test.describe('Policy Dialogs Accessibility', () => {
     const privacyLink = page.getByRole('button', { name: 'プライバシーポリシー' });
     await privacyLink.click();
 
-    // Wait for dialog to be displayed
+    // フェードイン中の半透明の色を color-contrast が拾わないよう、開き終わるまで待つ
     const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await waitForDialogOpaque(dialog);
 
     // Run accessibility checks
     // Note: Excluding scrollable-region-focusable rule as it's a known issue with MUI DialogContent
@@ -309,9 +309,9 @@ test.describe('Policy Dialogs Accessibility', () => {
     const termsLink = page.getByRole('button', { name: '利用規約' });
     await termsLink.click();
 
-    // Wait for dialog to be displayed
+    // フェードイン中の半透明の色を color-contrast が拾わないよう、開き終わるまで待つ
     const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await waitForDialogOpaque(dialog);
 
     // Run accessibility checks
     // Note: Excluding scrollable-region-focusable rule as it's a known issue with MUI DialogContent

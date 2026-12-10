@@ -1,4 +1,4 @@
-import { formatTransitRoute } from '../formatters';
+import { formatTransitRoute } from '@/lib/formatters/formatters';
 import { TransitRoute, DisplaySettings, DEFAULT_DISPLAY_SETTINGS } from '@/types/tools';
 
 describe('formatters', () => {
