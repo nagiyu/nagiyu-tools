@@ -16,6 +16,7 @@ import {
 } from '@/types/tools';
 import { parseTransitText, validateInput } from '@/lib/parsers/transitParser';
 import { formatTransitRoute } from '@/lib/formatters/formatters';
+import { restoreDisplaySettings } from '@/lib/displaySettings';
 import { readFromClipboard, writeToClipboard, getItem, setItem } from '@nagiyu/browser';
 import DisplaySettingsSection from '@/components/tools/DisplaySettingsSection';
 
@@ -38,9 +39,9 @@ function TransitConverterContent() {
   // LocalStorageから設定を読み込む
   useEffect(() => {
     try {
-      const saved = getItem<DisplaySettings>(STORAGE_KEY);
-      if (saved) {
-        setDisplaySettings({ ...DEFAULT_DISPLAY_SETTINGS, ...saved });
+      const saved = getItem<unknown>(STORAGE_KEY);
+      if (saved !== null && saved !== undefined) {
+        setDisplaySettings(restoreDisplaySettings(saved));
       }
     } catch (error) {
       console.error('Failed to load display settings from localStorage:', error);
