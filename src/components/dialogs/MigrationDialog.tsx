@@ -79,7 +79,7 @@ export default function MigrationDialog() {
           </ol>
         </Typography>
         <Typography variant="body2" color="text.secondary">
-          ※ データはすべて端末内に保存されており、外部に送信されることはありません。
+          ※ 入力や設定は端末内に保存されており、サーバーに保存されることはありません。
         </Typography>
       </DialogContent>
       <DialogActions sx={{ flexDirection: 'column', alignItems: 'stretch', gap: 1, px: 3, pb: 2 }}>

@@ -1,4 +1,9 @@
+import type { Metadata } from 'next';
 import { NotFoundView } from '@nagiyu/ui';
+
+export const metadata: Metadata = {
+  title: 'ページが見つかりません',
+};
 
 /**
  * 未一致 URL の 404 画面。
