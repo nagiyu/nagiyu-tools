@@ -40,7 +40,7 @@ describe('コンテンツ整合性', () => {
       '乗り換え変換ツール、JSON整形ツール、VAPIDキー生成ツール、Base64エンコーダー/デコーダー、URLエンコーダー/デコーダー、ハッシュ生成ツール'
     );
     expect(homeMetadata.description).toContain(
-      '機能に応じてブラウザ内処理とサーバー処理を使い分けており、PWA対応でオフライン環境でも一部機能を利用できます。'
+      '機能に応じてブラウザ内処理とサーバー処理を使い分けています。'
     );
     expect(homeHtml).toContain('APIレスポンスや設定データの確認作業を効率化します。');
     expect(homeHtml).toContain('VAPID キー生成ツール');

@@ -176,28 +176,6 @@ test.describe('Accessibility Tests - Transit Converter @a11y', () => {
   });
 });
 
-test.describe('Accessibility Tests - Offline Page @a11y', () => {
-  test('should not have accessibility violations on offline page', async ({
-    page,
-    makeAxeBuilder,
-  }) => {
-    await page.goto('/offline');
-    await page.waitForLoadState('networkidle');
-
-    const accessibilityScanResults = await makeAxeBuilder().analyze();
-
-    expect(accessibilityScanResults.violations).toEqual([]);
-  });
-
-  test('should have proper heading on offline page', async ({ page }) => {
-    await page.goto('/offline');
-
-    // Check for heading
-    const heading = page.locator('h1, h2, h3, h4').first();
-    await expect(heading).toBeVisible();
-  });
-});
-
 test.describe('Accessibility Tests - Common Components @a11y', () => {
   test('should have accessible header navigation', async ({ page }) => {
     await suppressMigrationDialog(page);
