@@ -31,7 +31,7 @@ sources_hash: f5ff8a945217ed2a6e18337f6cd2bf07aea721ee8aace68a8fdc48f55422a4a4
 | 背景色、テーマ色 | `#ffffff`、`#1976d2` |
 | アイコン | 192px と 512px の PNG (`any maskable`) |
 
-- Service Worker は登録しない。オフライン用のキャッシュを作る処理も、[オフライン画面](../screen/offline.md)へ切り替える処理もない
+- Service Worker は登録しない。オフライン用のキャッシュを作る処理もない
 - ツールの要件は[乗り換え変換](../../requirements/functional/transit-converter.md)にある
 
 ## 経路
