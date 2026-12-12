@@ -1,17 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  Alert,
-  Box,
-  Container,
-  Snackbar,
-  Stack,
-  // eslint-disable-next-line no-restricted-imports -- multiline + slotProps.input.readOnly + sx 指定が必要なため、@nagiyu/ui ではなく MUI の TextField をそのまま利用する
-  TextField,
-  Typography,
-} from '@mui/material';
-import { Button, Select } from '@nagiyu/ui';
+import { Alert, Box, Container, Snackbar, Stack, Typography } from '@mui/material';
+import { Button, Select, TextField } from '@nagiyu/ui';
 import ClearIcon from '@mui/icons-material/Clear';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import ContentPasteIcon from '@mui/icons-material/ContentPaste';
@@ -109,18 +100,19 @@ export default function HashGeneratorClient() {
         <Typography variant="subtitle1" gutterBottom>
           入力
         </Typography>
-        <TextField
-          fullWidth
-          multiline
-          rows={8}
-          label="テキスト"
-          placeholder="ハッシュ化する文字列を入力してください..."
-          value={inputText}
-          onChange={(event) => setInputText(event.target.value)}
-          error={!!error}
-          helperText={error}
-          sx={{ mb: 2 }}
-        />
+        <Box sx={{ mb: 2 }}>
+          <TextField
+            fullWidth
+            multiline
+            rows={8}
+            label="テキスト"
+            placeholder="ハッシュ化する文字列を入力してください..."
+            value={inputText}
+            onChange={(event) => setInputText(event.target.value)}
+            error={!!error}
+            helperText={error}
+          />
+        </Box>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={2}
@@ -144,20 +136,17 @@ export default function HashGeneratorClient() {
         <Typography variant="subtitle1" gutterBottom>
           出力（Hex）
         </Typography>
-        <TextField
-          fullWidth
-          multiline
-          rows={6}
-          label="ハッシュ値"
-          placeholder="生成結果がここに表示されます..."
-          value={outputText}
-          slotProps={{
-            input: {
-              readOnly: true,
-            },
-          }}
-          sx={{ mb: 2 }}
-        />
+        <Box sx={{ mb: 2 }}>
+          <TextField
+            fullWidth
+            multiline
+            rows={6}
+            label="ハッシュ値"
+            placeholder="生成結果がここに表示されます..."
+            value={outputText}
+            readOnly
+          />
+        </Box>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={2}
