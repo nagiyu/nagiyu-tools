@@ -92,6 +92,22 @@ test.describe('Homepage - Tool Cards and Navigation', () => {
     await expect(transitHeading).toBeVisible();
   });
 
+  test('should navigate from card without reloading the page', async ({ page }) => {
+    // ページを読み込み直すと window に置いた印が消えるので、印が残ることでクライアント側の遷移を確かめる
+    await page.evaluate(() => {
+      (window as Window & { __navigationMarker?: number }).__navigationMarker = 1;
+    });
+
+    await page.getByRole('link', { name: /乗り換え変換ツール/i }).click();
+    await expect(page).toHaveURL(/\/transit-converter/);
+    await expect(page.getByRole('heading', { name: /乗り換え変換ツール/i })).toBeVisible();
+
+    const marker = await page.evaluate(
+      () => (window as Window & { __navigationMarker?: number }).__navigationMarker
+    );
+    expect(marker).toBe(1);
+  });
+
   test('should display all tool card elements', async ({ page }) => {
     // 乗り換え変換ツールのカード
     const toolCard = page.locator('a[href="/transit-converter"]');
