@@ -47,7 +47,7 @@ test.describe('PWA - Manifest and Metadata', () => {
 
     const manifest = await response?.json();
     expect(manifest).toBeDefined();
-    expect(manifest.name).toBe('Tools - 便利な開発ツール集');
+    expect(manifest.name).toBe('Tools - 便利なオンラインツール集');
     expect(manifest.short_name).toBe('Tools');
     expect(manifest.start_url).toBe('/');
     expect(manifest.display).toBe('standalone');

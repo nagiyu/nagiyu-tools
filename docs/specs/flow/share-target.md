@@ -2,7 +2,7 @@
 sources:
   - public/manifest.json
   - src/app/transit-converter/page.tsx
-sources_hash: f5ff8a945217ed2a6e18337f6cd2bf07aea721ee8aace68a8fdc48f55422a4a4
+sources_hash: 3b9625f39ac83a1825cdd5c3d7a87a5c3580c7fa9ea7a0fadd21e5daf2323c28
 ---
 
 # 共有シートからの取り込み
@@ -24,7 +24,7 @@ sources_hash: f5ff8a945217ed2a6e18337f6cd2bf07aea721ee8aace68a8fdc48f55422a4a4
 
 | 項目 | 値 |
 |---|---|
-| アプリ名 | 「Tools - 便利な開発ツール集」(短い名前は「Tools」) |
+| アプリ名 | 「Tools - 便利なオンラインツール集」(短い名前は「Tools」) |
 | 開始 URL、スコープ | `/` |
 | 表示モード | `standalone` |
 | 向き | `portrait-primary` |
