@@ -24,7 +24,7 @@ sources_hash: f5ff8a945217ed2a6e18337f6cd2bf07aea721ee8aace68a8fdc48f55422a4a4
 
 | 項目 | 値 |
 |---|---|
-| アプリ名 | 「Tools - 便利な開発ツール集」(短い名前は「Tools」) |
+| アプリ名 | 「Tools - 便利なオンラインツール集」(短い名前は「Tools」) |
 | 開始 URL、スコープ | `/` |
 | 表示モード | `standalone` |
 | 向き | `portrait-primary` |

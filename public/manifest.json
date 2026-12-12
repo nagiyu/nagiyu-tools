@@ -1,7 +1,7 @@
 {
-  "name": "Tools - 便利な開発ツール集",
+  "name": "Tools - 便利なオンラインツール集",
   "short_name": "Tools",
-  "description": "便利な開発ツール集",
+  "description": "便利なオンラインツール集",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
