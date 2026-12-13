@@ -2,7 +2,7 @@
 sources:
   - src/components/dialogs/MigrationDialog.tsx
   - src/app/layout.tsx
-sources_hash: 1d4e0ab75f558e2fed4f32c02c2624638791a1a2caed6025571b770c379ab937
+sources_hash: 0c19a15ede03577fd7056b72a5cd84bfbe5cab3517f0e1d6dfdde7680a5ba17c
 ---
 
 # 初回訪問ダイアログ
