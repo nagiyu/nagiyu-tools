@@ -16,7 +16,6 @@ const PAGES: { path: string; title: string; canonical?: string }[] = [
   { path: '/timestamp-converter', title: 'タイムスタンプ変換ツール - Tools' },
   { path: '/url-encoder', title: 'URL エンコーダー / デコーダー - Tools' },
   { path: '/vapid-generator', title: 'VAPID キー生成ツール - Tools' },
-  { path: '/offline', title: 'オフライン - Tools', canonical: '' },
   { path: '/not-exist-page', title: 'ページが見つかりません - Tools', canonical: '' },
 ];
 

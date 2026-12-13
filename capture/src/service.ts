@@ -86,14 +86,6 @@ const home: Scenario = {
   },
 };
 
-const offline: Scenario = {
-  screen: 'offline',
-  async run(ctx) {
-    await visit(ctx, '/offline', 'オフラインです');
-    await ctx.shot('default');
-  },
-};
-
 /** エンコード / デコードの 2 モードを持つツール (Base64・URL) の共通の撮影 */
 function encoderScenario(options: {
   screen: string;
@@ -408,7 +400,6 @@ export const service: ServiceCapture = {
   fixedTime: '2026-02-28T01:30:00Z',
   scenarios: [
     home,
-    offline,
     transitConverter,
     jsonFormatter,
     base64,

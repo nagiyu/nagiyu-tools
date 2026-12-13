@@ -2,7 +2,7 @@
 sources:
   - src/components/dialogs/MigrationDialog.tsx
   - src/app/layout.tsx
-sources_hash: 4500358779db2081ffdf854d20d1ee6a07195a7b0454a6b5a5336e1751779020
+sources_hash: 1d4e0ab75f558e2fed4f32c02c2624638791a1a2caed6025571b770c379ab937
 ---
 
 # 初回訪問ダイアログ
@@ -24,7 +24,7 @@ sources_hash: 4500358779db2081ffdf854d20d1ee6a07195a7b0454a6b5a5336e1751779020
 
 - 「閉じる」を押したとき、「今後表示しない」が ON なら `tools-migration-dialog-shown` に `true` を保存する。以後の訪問では出ない。OFF なら保存せず、次の訪問でまた出る。保存に失敗しても、そのまま閉じる
 - 背景のクリックと Esc キーでは閉じない。「閉じる」を押すまで、後ろの画面は操作できない
-- 要件は[初回訪問ダイアログ](../../requirements/functional/migration-dialog.md)にある。[ツール一覧画面](../screen/home.md)・各ツール画面・[オフライン画面](../screen/offline.md)のどれを最初に開いても、同じダイアログが出る
+- 要件は[初回訪問ダイアログ](../../requirements/functional/migration-dialog.md)にある。[ツール一覧画面](../screen/home.md)・各ツール画面のどれを最初に開いても、同じダイアログが出る
 
 ## 理由
 
