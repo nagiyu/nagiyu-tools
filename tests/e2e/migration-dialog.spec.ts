@@ -69,7 +69,7 @@ test.describe('MigrationDialog', () => {
 
       // プライバシー情報が表示される
       await expect(
-        page.getByText('データはすべて端末内に保存されており、外部に送信されることはありません')
+        page.getByText('入力や設定は端末内に保存されており、サーバーに保存されることはありません')
       ).toBeVisible();
     });
 
@@ -251,7 +251,7 @@ test.describe('MigrationDialog', () => {
       await expect(listItems.nth(1)).toContainText('このページから新バージョンを再インストール');
 
       // プライバシー情報が表示されることを確認
-      await expect(page.getByText('データはすべて端末内に保存されており')).toBeVisible();
+      await expect(page.getByText('入力や設定は端末内に保存されており')).toBeVisible();
     });
 
     test('チェックボックスとラベルが正しく表示される', async ({ page }) => {
