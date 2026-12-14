@@ -35,6 +35,7 @@ description: Tools の探索的テストの、サービスに固有の部分。�
 - 探索担当を複数にするときは、同じディレクトリで `next dev` を 2 つ起動できない (後から起動したほうが「Another next dev server is already running.」で終わる)。2 体目からは、リポジトリを作業ディレクトリへコピーして起動する。`node_modules` は `cp -al` (ハードリンク) で写す。シンボリックリンクにすると、Turbopack が Next.js を見つけられずに 500 を返す。
 - HTTPS でない接続 (`crypto.subtle` が無い状態) は、`addInitScript` で `Object.defineProperty(crypto, 'subtle', { value: undefined })` として再現する。localhost 以外のホスト名で開くと、`next dev` ではハイドレーションされず、ボタンが押せない。
 - 通知バーは、操作の前のクリックで直前の通知が閉じる影響を受けて、すぐ消えることがある。操作の後 100ms と 500ms の両方で見る。取るときは timeout を短くする (無いと 30 秒待つ)。
+- 巨大な入力は 3000 万文字程度までにする。2 億文字を入れるとページが落ちる。数 MB を超えると変換と描画に数秒から十数秒かかるので、結果は `waitForFunction` で長めの timeout を取って待ち、失敗の通知も合わせて見る (失敗すると出力が空のままで、待ち続けることになる)。
 
 ### 勘所の足し方
 
