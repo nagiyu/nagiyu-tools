@@ -1,5 +1,8 @@
+'use client';
+
 import { Card, CardContent, CardActionArea, Typography, Box } from '@mui/material';
 import { Chip } from '@nagiyu/ui';
+import NextLink from 'next/link';
 import { ReactNode } from 'react';
 
 interface ToolCardProps {
@@ -13,7 +16,8 @@ interface ToolCardProps {
 export default function ToolCard({ title, description, icon, href, category }: ToolCardProps) {
   return (
     <Card>
-      <CardActionArea href={href}>
+      {/* 素の <a> だとページ全体を読み込み直すため、Next.js のクライアント側の遷移で移る */}
+      <CardActionArea LinkComponent={NextLink} href={href}>
         <CardContent>
           {/* アイコン */}
           <Box
