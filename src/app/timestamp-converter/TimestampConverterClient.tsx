@@ -1,17 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  Alert,
-  Box,
-  Container,
-  Snackbar,
-  Stack,
-  // eslint-disable-next-line no-restricted-imports -- error/helperText の動的切替などの組み合わせで MUI TextField を利用する
-  TextField,
-  Typography,
-} from '@mui/material';
-import { Button, Select } from '@nagiyu/ui';
+import { Alert, Box, Container, Snackbar, Stack, Typography } from '@mui/material';
+import { Button, Select, TextField } from '@nagiyu/ui';
 import ClearIcon from '@mui/icons-material/Clear';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { writeToClipboard } from '@nagiyu/browser';
@@ -155,16 +146,17 @@ export default function TimestampConverterClient() {
       </Box>
 
       <Box sx={{ mb: 3 }}>
-        <TextField
-          fullWidth
-          label="Unix タイムスタンプ（秒）"
-          placeholder="例: 1700000000"
-          value={unixSecondsInput}
-          onChange={(event) => setUnixSecondsInput(event.target.value)}
-          error={errorField === 'unixSeconds'}
-          helperText={errorField === 'unixSeconds' ? errorMessage : ''}
-          sx={{ mb: 2 }}
-        />
+        <Box sx={{ mb: 2 }}>
+          <TextField
+            fullWidth
+            label="Unix タイムスタンプ（秒）"
+            placeholder="例: 1700000000"
+            value={unixSecondsInput}
+            onChange={(event) => setUnixSecondsInput(event.target.value)}
+            error={errorField === 'unixSeconds'}
+            helperText={errorField === 'unixSeconds' ? errorMessage : ''}
+          />
+        </Box>
         <Button
           variant="solid"
           onClick={handleConvertSeconds}
@@ -176,16 +168,17 @@ export default function TimestampConverterClient() {
       </Box>
 
       <Box sx={{ mb: 3 }}>
-        <TextField
-          fullWidth
-          label="Unix タイムスタンプ（ミリ秒）"
-          placeholder="例: 1700000000000"
-          value={unixMillisecondsInput}
-          onChange={(event) => setUnixMillisecondsInput(event.target.value)}
-          error={errorField === 'unixMilliseconds'}
-          helperText={errorField === 'unixMilliseconds' ? errorMessage : ''}
-          sx={{ mb: 2 }}
-        />
+        <Box sx={{ mb: 2 }}>
+          <TextField
+            fullWidth
+            label="Unix タイムスタンプ（ミリ秒）"
+            placeholder="例: 1700000000000"
+            value={unixMillisecondsInput}
+            onChange={(event) => setUnixMillisecondsInput(event.target.value)}
+            error={errorField === 'unixMilliseconds'}
+            helperText={errorField === 'unixMilliseconds' ? errorMessage : ''}
+          />
+        </Box>
         <Button
           variant="solid"
           onClick={handleConvertMilliseconds}
@@ -197,16 +190,17 @@ export default function TimestampConverterClient() {
       </Box>
 
       <Box sx={{ mb: 3 }}>
-        <TextField
-          fullWidth
-          label="日時文字列"
-          placeholder="例: 2026-03-15T12:34:56"
-          value={dateTimeInput}
-          onChange={(event) => setDateTimeInput(event.target.value)}
-          error={errorField === 'dateTime'}
-          helperText={errorField === 'dateTime' ? errorMessage : ''}
-          sx={{ mb: 2 }}
-        />
+        <Box sx={{ mb: 2 }}>
+          <TextField
+            fullWidth
+            label="日時文字列"
+            placeholder="例: 2026-03-15T12:34:56"
+            value={dateTimeInput}
+            onChange={(event) => setDateTimeInput(event.target.value)}
+            error={errorField === 'dateTime'}
+            helperText={errorField === 'dateTime' ? errorMessage : ''}
+          />
+        </Box>
         <Button
           variant="solid"
           onClick={handleConvertDateTime}
@@ -226,25 +220,20 @@ export default function TimestampConverterClient() {
             fullWidth
             label="日時（選択タイムゾーン）"
             value={result?.dateTimeInTimeZone ?? ''}
-            slotProps={{ input: { readOnly: true } }}
+            readOnly
           />
-          <TextField
-            fullWidth
-            label="UTC（ISO 8601）"
-            value={result?.isoUtc ?? ''}
-            slotProps={{ input: { readOnly: true } }}
-          />
+          <TextField fullWidth label="UTC（ISO 8601）" value={result?.isoUtc ?? ''} readOnly />
           <TextField
             fullWidth
             label="Unix タイムスタンプ（秒）"
             value={result ? String(result.unixSeconds) : ''}
-            slotProps={{ input: { readOnly: true } }}
+            readOnly
           />
           <TextField
             fullWidth
             label="Unix タイムスタンプ（ミリ秒）"
             value={result ? String(result.unixMilliseconds) : ''}
-            slotProps={{ input: { readOnly: true } }}
+            readOnly
           />
         </Stack>
       </Box>
