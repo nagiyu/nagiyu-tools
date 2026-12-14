@@ -4,8 +4,9 @@ sources:
   - src/components/tools/DisplaySettingsSection.tsx
   - src/lib/parsers/transitParser.ts
   - src/lib/formatters/formatters.ts
+  - src/lib/displaySettings.ts
   - src/types/tools.ts
-sources_hash: 9f2d155e1031ef0a74caa4c9c9d086c619b7eb20114665281d9aa8c5eb5d6fe8
+sources_hash: 6e136946a9be2a609c16e111f6fc37cbdc124fa6b4c4e715754efe248ed23c38
 ---
 
 # 乗り換え変換ツール
@@ -50,7 +51,7 @@ sources_hash: 9f2d155e1031ef0a74caa4c9c9d086c619b7eb20114665281d9aa8c5eb5d6fe8
 | 番線情報を表示 (ルート詳細の中) | OFF |
 
 - 「ルート詳細を表示」を OFF にすると、中の 3 項目も OFF になり、操作できなくなる
-- 設定を変えるたびに、ブラウザの `localStorage` (キーは `transit-converter-display-settings`。読み書きは nagiyu/nagiyu-browser の `docs/local-storage.md`) に保存する。次に開いたときは、保存した値を初期値に重ねて復元する。読み書きに失敗しても、初期値のまま使える
+- 設定を変えるたびに、ブラウザの `localStorage` (キーは `transit-converter-display-settings`。読み書きは nagiyu/nagiyu-browser の `docs/local-storage.md`) に保存する。次に開いたときは、保存した値のうち、初期値にある項目で真偽値のものだけを初期値に重ねて復元する。それ以外の値 (型が違う、オブジェクトでない) は採らず、その項目は初期値のままにする。読み書きに失敗しても、初期値のまま使える
 - 変換済みのときに設定を変えると、出力をその場で作り直す (入力の解析はやり直さない)
 
 ## 状態
