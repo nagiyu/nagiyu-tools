@@ -53,7 +53,9 @@ const isValidBase64 = (value: string): boolean => {
   if (value.length % 4 !== 0) {
     return false;
   }
-  return /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value);
+  // 長さが 4 の倍数なので、末尾の `=` が 2 個までなら、`=` は最後の 4 文字の中に収まる。
+  // 4 文字ずつのグループを繰り返す書き方は、数百万文字の入力で正規表現のスタックを使い切る
+  return /^[A-Za-z0-9+/]*={0,2}$/.test(value);
 };
 
 export const encodeBase64 = (text: string): string => {
