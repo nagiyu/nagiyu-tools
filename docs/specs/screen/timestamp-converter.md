@@ -2,7 +2,7 @@
 sources:
   - src/app/timestamp-converter/TimestampConverterClient.tsx
   - src/lib/timestamp.ts
-sources_hash: 450f56d7b6a44ed0bb98cecfca79f1accb3c53d1f8c0951bc928c9d09bd7798e
+sources_hash: 58beecd8c0dc124bda0c67402d251c8997b041f838f4ffd59d1c5529f9adf976
 ---
 
 # タイムスタンプ変換ツール
@@ -73,6 +73,7 @@ Unix タイムスタンプ (秒・ミリ秒) と日時の文字列を、選ん�
 | 「秒を日時に変換」 | Unix 秒を読み、結果欄を埋める。「Unix秒を日時に変換しました」(成功) |
 | 「ミリ秒を日時に変換」 | Unix ミリ秒を読み、結果欄を埋める。「Unixミリ秒を日時に変換しました」(成功) |
 | 「日時をUnixに変換」 | 日時を読み、結果欄を埋める。「日時をUnixタイムスタンプに変換しました」(成功) |
+| 入力欄で Enter | その欄の変換のボタンを押したのと同じ。ボタンが押せないときは何もしない |
 | 「結果をコピー」 | 結果を 5 行のテキストにして[クリップボードへ書く](../term/clipboard-actions.md) |
 | 「クリア」 | 3 つの入力・結果・エラーを消す。タイムゾーンは変えない |
 
