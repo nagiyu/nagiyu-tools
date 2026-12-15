@@ -7,7 +7,8 @@ sources:
   - src/app/hash-generator/HashGeneratorClient.tsx
   - src/app/timestamp-converter/TimestampConverterClient.tsx
   - src/app/vapid-generator/page.tsx
-sources_hash: dcf46f4cae6a9db5ea4c0cef1a4a410a1a493c5ed241fbe997c64cb8eb86f7c3
+  - src/lib/clipboard.ts
+sources_hash: 3bbf0282f2b0570e701ce61e9a84a398a30ac4962723ba64e060c524bc7852c4
 ---
 
 # クリップボード操作
@@ -18,10 +19,11 @@ sources_hash: dcf46f4cae6a9db5ea4c0cef1a4a410a1a493c5ed241fbe997c64cb8eb86f7c3
 
 | 操作 | 成功したとき | 失敗したとき |
 |---|---|---|
-| 読み取り | 入力欄を、読み取った文字列に置き換える。入力欄のエラー表示を消す。[通知バー](./snackbar.md)に「クリップボードから読み取りました」(成功) | 読み取りの関数が投げたエラーのメッセージ (文言は nagiyu/nagiyu-browser の `docs/clipboard.md`) を通知バー (失敗) に出す。入力欄は変わらない |
+| 読み取り | 入力欄を、読み取った文字列に置き換える。入力欄のエラー表示を消す。[通知バー](./snackbar.md)に「クリップボードから読み取りました」(成功) | 読み取りの関数が投げたエラーのメッセージ (文言は nagiyu/nagiyu-browser の `docs/clipboard.md`) を通知バー (失敗) に出す。クリップボードが空のときも失敗とし、「クリップボードが空です」を出す。入力欄は変わらない |
 | コピー | 結果をクリップボードに書く。通知バーに「クリップボードにコピーしました」(成功) | 「コピーに失敗しました」を通知バー (失敗) に出す |
 
 - 失敗には、ブラウザが Clipboard API を持たない場合と、ブラウザが許可しなかった場合の両方が入る。理由は区別しない
+- 空とみなすのは、読み取った文字列が長さ 0 のときだけ。空白だけの文字列は、そのまま入力欄に入れる
 - 「コピー」は、コピーするものがあるときだけ押せる。読み取りは、画面にいつも出ていて押せる
 - 読み取りがあるのは、乗り換え変換・JSON 整形・Base64・URL・ハッシュの 5 画面。タイムスタンプ変換と VAPID キー生成にはない
 - コピーするもの
@@ -35,3 +37,4 @@ sources_hash: dcf46f4cae6a9db5ea4c0cef1a4a410a1a493c5ed241fbe997c64cb8eb86f7c3
 ## 理由
 
 - ボタンを押したときだけ読み書きする。Clipboard API は、ユーザーの明示的な操作 (クリックなど) がないと使えないため
+- 空の読み取りを失敗にする。成功にすると、入力していた内容が空で置き換わって消えるのに、成功の通知が出るため

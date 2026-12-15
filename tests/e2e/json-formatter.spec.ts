@@ -346,6 +346,28 @@ test.describe('JSON Formatter - E2E Tests', () => {
       await expect(inputField).toHaveValue(VALID_JSON_OBJECT);
     });
 
+    test('should keep input when clipboard is empty', async ({ page, context, browserName }) => {
+      // grantPermissions が Chromium のみ対応である理由は、上の読み取りのテストと同じ
+      test.skip(
+        browserName !== 'chromium',
+        'clipboard-read/write の grantPermissions は Chromium のみ対応'
+      );
+
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await page.waitForLoadState('networkidle');
+
+      await page.evaluate(() => navigator.clipboard.writeText(''));
+
+      const inputField = page.getByPlaceholder('JSON を入力してください...');
+      await inputField.fill(VALID_JSON_OBJECT);
+
+      await page.getByRole('button', { name: 'クリップボードから読み取り (JSON)' }).click();
+
+      await expect(page.locator('text=クリップボードが空です')).toBeVisible({ timeout: 10000 });
+      await expect(page.locator('text=クリップボードから読み取りました')).toHaveCount(0);
+      await expect(inputField).toHaveValue(VALID_JSON_OBJECT);
+    });
+
     test('should copy formatted JSON to clipboard', async ({ page, context, browserName }) => {
       // クリップボード権限の付与（context.grantPermissions(['clipboard-read', 'clipboard-write'])）は
       // Chromium 系ブラウザしかサポートしておらず、Playwright は非対応ブラウザに対してこの呼び出し自体を
