@@ -34,7 +34,7 @@ export default function DisplaySettingsSection({
   };
 
   return (
-    <Accordion>
+    <Accordion slots={{ heading: 'h2' }}>
       <AccordionSummary
         expandIcon={<ExpandMoreIcon />}
         aria-controls="display-settings-content"

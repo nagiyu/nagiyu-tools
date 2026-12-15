@@ -124,7 +124,7 @@ export default function JsonFormatterClient() {
 
       {/* 入力セクション */}
       <Box sx={{ mb: 3 }}>
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="subtitle1" component="h2" gutterBottom>
           入力
         </Typography>
         <Box sx={{ mb: 2 }}>
@@ -174,7 +174,7 @@ export default function JsonFormatterClient() {
 
       {/* 出力セクション */}
       <Box sx={{ mb: 3 }}>
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="subtitle1" component="h2" gutterBottom>
           出力
         </Typography>
         <Box sx={{ mb: 2 }}>

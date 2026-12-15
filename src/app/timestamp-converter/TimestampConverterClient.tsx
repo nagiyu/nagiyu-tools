@@ -218,7 +218,7 @@ export default function TimestampConverterClient() {
       </Box>
 
       <Box sx={{ mb: 3 }}>
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="subtitle1" component="h2" gutterBottom>
           変換結果
         </Typography>
         <Stack spacing={2}>

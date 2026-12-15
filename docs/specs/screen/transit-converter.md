@@ -5,7 +5,7 @@ sources:
   - src/lib/parsers/transitParser.ts
   - src/lib/formatters/formatters.ts
   - src/types/tools.ts
-sources_hash: 9f2d155e1031ef0a74caa4c9c9d086c619b7eb20114665281d9aa8c5eb5d6fe8
+sources_hash: f635d57bbedacbc3c89bd9d0705a88bee4fcaa2da11b34b40af2d5bb92c9b0aa
 ---
 
 # 乗り換え変換ツール

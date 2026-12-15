@@ -106,7 +106,7 @@ export default function HashGeneratorClient() {
       </Box>
 
       <Box sx={{ mb: 3 }}>
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="subtitle1" component="h2" gutterBottom>
           入力
         </Typography>
         <TextField
@@ -141,7 +141,7 @@ export default function HashGeneratorClient() {
       </Box>
 
       <Box sx={{ mb: 3 }}>
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="subtitle1" component="h2" gutterBottom>
           出力（Hex）
         </Typography>
         <TextField
