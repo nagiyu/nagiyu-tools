@@ -2,7 +2,7 @@
 sources:
   - src/app/json-formatter/JsonFormatterClient.tsx
   - src/lib/formatters/jsonFormatter.ts
-sources_hash: 0e02b6a97865f274436d9d22e11f9fe1568bc9b360483ddf6908f4c275fee1c9
+sources_hash: da428743397756b29c61158767ac17379f7f3406a9b4d2f8ba412f935ee200b9
 ---
 
 # JSON 整形ツール
@@ -41,7 +41,7 @@ JSON の文字列を、読みやすく整形するか、1 行に圧縮する画�
 | 「整形」 | JSON として読み、インデント 2 スペースで整形して出力欄に入れる。「整形が完了しました」(成功) |
 | 「圧縮」 | JSON として読み、空白と改行のない 1 行にして出力欄に入れる。「圧縮が完了しました」(成功) |
 | 「コピー」 | 出力欄の文字列を[クリップボードへ書く](../term/clipboard-actions.md) |
-| 「クリア」 | 入力・出力・エラーを消す |
+| 「クリア」 | 入力・出力・エラーを消し、入力欄にフォーカスを移す |
 
 - 整形も圧縮も、いったん JavaScript の値に読んで書き直す。そのため、キーの並びは JavaScript のオブジェクトの順になり (整数に見えるキーは先頭に出る)、桁の大きい数値は精度が落ちる
 

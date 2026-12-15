@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Container, Typography, Box, Snackbar, Alert, Stack } from '@mui/material';
 import { Button, TextField } from '@nagiyu/ui';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -12,6 +12,7 @@ import { readFromClipboard, writeToClipboard } from '@nagiyu/browser';
 
 export default function JsonFormatterClient() {
   const [inputText, setInputText] = useState<string>('');
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const [outputText, setOutputText] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [snackbar, setSnackbar] = useState<SnackbarState>({
@@ -70,6 +71,8 @@ export default function JsonFormatterClient() {
     setInputText('');
     setOutputText('');
     setError(null);
+    // 「クリア」は押した直後に自身が無効になり、フォーカスが body へ落ちる。続けて入力できるよう入力欄へ移す。
+    inputRef.current?.focus();
   };
 
   const handleReadClipboard = async () => {
@@ -133,6 +136,7 @@ export default function JsonFormatterClient() {
             multiline
             rows={10}
             label="JSON 文字列"
+            inputRef={inputRef}
             placeholder="JSON を入力してください..."
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}

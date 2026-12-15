@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useRef, useState, useEffect, Suspense } from 'react';
 import { Container, Typography, Box, Snackbar, Alert, Stack } from '@mui/material';
 import { Button, LoadingState, TextField } from '@nagiyu/ui';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -24,6 +24,7 @@ const STORAGE_KEY = 'transit-converter-display-settings';
 function TransitConverterContent() {
   const searchParams = useSearchParams();
   const [inputText, setInputText] = useState<string>('');
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const [outputText, setOutputText] = useState<string>('');
   const [parsedRoute, setParsedRoute] = useState<TransitRoute | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -154,6 +155,8 @@ function TransitConverterContent() {
     setOutputText('');
     setParsedRoute(null);
     setError(null);
+    // 「クリア」は押した直後に自身が無効になり、フォーカスが body へ落ちる。続けて入力できるよう入力欄へ移す。
+    inputRef.current?.focus();
   };
 
   const handleReadClipboard = async () => {
@@ -222,6 +225,7 @@ function TransitConverterContent() {
             multiline
             rows={10}
             label="乗り換え案内テキスト"
+            inputRef={inputRef}
             placeholder="乗り換え案内のテキストをここに貼り付けてください..."
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
