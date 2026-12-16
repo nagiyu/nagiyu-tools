@@ -71,7 +71,7 @@ test.describe('空白だけの入力', () => {
     await waitForHydration(page);
 
     const input = page.getByLabel('テキスト');
-    const button = page.getByRole('button', { name: '入力文字列のハッシュを生成する' });
+    const button = page.getByRole('button', { name: '入力文字列のハッシュ生成' });
 
     await expect(button).toBeDisabled();
 

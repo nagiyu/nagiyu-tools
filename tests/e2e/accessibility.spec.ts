@@ -176,6 +176,34 @@ test.describe('Accessibility Tests - Transit Converter @a11y', () => {
   });
 });
 
+test.describe('Accessibility Tests - Hash Generator @a11y', () => {
+  test.beforeEach(async ({ page }) => {
+    await suppressMigrationDialog(page);
+    await page.goto('/hash-generator');
+  });
+
+  test('should not have accessibility violations in initial state', async ({
+    page,
+    makeAxeBuilder,
+  }) => {
+    await page.waitForLoadState('networkidle');
+
+    const accessibilityScanResults = await makeAxeBuilder().analyze();
+
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+
+  test('should not have accessibility violations after input', async ({ page, makeAxeBuilder }) => {
+    await page.waitForLoadState('networkidle');
+    await page.getByLabel('テキスト').fill('hello');
+    await expect(page.getByRole('button', { name: '入力文字列のハッシュ生成' })).toBeEnabled();
+
+    const accessibilityScanResults = await makeAxeBuilder().analyze();
+
+    expect(accessibilityScanResults.violations).toEqual([]);
+  });
+});
+
 test.describe('Accessibility Tests - Offline Page @a11y', () => {
   test('should not have accessibility violations on offline page', async ({
     page,
