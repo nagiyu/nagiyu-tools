@@ -7,7 +7,8 @@ sources:
   - src/app/hash-generator/HashGeneratorClient.tsx
   - src/app/timestamp-converter/TimestampConverterClient.tsx
   - src/app/vapid-generator/page.tsx
-sources_hash: 475baa891b597268762160e8c536f3f60a0be75dac22d04c498dde2ae2930820
+  - src/lib/clipboard.ts
+sources_hash: eb582f1556486112213a1758538b526af8a56d4d52b1872a51450ea90294935b
 ---
 
 # クリップボード操作
@@ -18,7 +19,7 @@ sources_hash: 475baa891b597268762160e8c536f3f60a0be75dac22d04c498dde2ae2930820
 
 | 操作 | 成功したとき | 失敗したとき |
 |---|---|---|
-| 読み取り | 入力欄を、読み取った文字列に置き換える。入力欄のエラー表示を消す。[通知バー](./snackbar.md)に「クリップボードから読み取りました」(成功) | 読み取りの関数が投げたエラーのメッセージ (文言は nagiyu/nagiyu-browser の `docs/clipboard.md`) を通知バー (失敗) に出す。入力欄は変わらない |
+| 読み取り | 入力欄を、読み取った文字列に置き換える。改行 (CRLF・CR) は LF にそろえる。入力欄のエラー表示を消す。[通知バー](./snackbar.md)に「クリップボードから読み取りました」(成功) | 読み取りの関数が投げたエラーのメッセージ (文言は nagiyu/nagiyu-browser の `docs/clipboard.md`) を通知バー (失敗) に出す。入力欄は変わらない |
 | コピー | 結果をクリップボードに書く。通知バーに「クリップボードにコピーしました」(成功) | 「コピーに失敗しました」を通知バー (失敗) に出す |
 
 - 失敗には、ブラウザが Clipboard API を持たない場合と、ブラウザが許可しなかった場合の両方が入る。理由は区別しない
@@ -34,4 +35,5 @@ sources_hash: 475baa891b597268762160e8c536f3f60a0be75dac22d04c498dde2ae2930820
 
 ## 理由
 
+- 読み取った改行を LF にそろえるのは、入力欄に見えている値と、変換に使う値を同じにするため。入力欄 (textarea) は改行を LF にそろえて見せ、貼り付けや入力も LF になる。読み取った文字列をそのまま変換に使うと、見た目は同じでも、CRLF の入ったクリップボード (Windows では普通) から読み取ったときだけ、ハッシュや URL エンコードの結果が変わる
 - ボタンを押したときだけ読み書きする。Clipboard API は、ユーザーの明示的な操作 (クリックなど) がないと使えないため

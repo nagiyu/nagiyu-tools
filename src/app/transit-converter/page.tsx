@@ -17,6 +17,7 @@ import {
 import { parseTransitText, validateInput } from '@/lib/parsers/transitParser';
 import { formatTransitRoute } from '@/lib/formatters/formatters';
 import { readFromClipboard, writeToClipboard, getItem, setItem } from '@nagiyu/browser';
+import { normalizeLineEndings } from '@/lib/clipboard';
 import DisplaySettingsSection from '@/components/tools/DisplaySettingsSection';
 
 const STORAGE_KEY = 'transit-converter-display-settings';
@@ -159,7 +160,7 @@ function TransitConverterContent() {
   const handleReadClipboard = async () => {
     try {
       const text = await readFromClipboard();
-      setInputText(text);
+      setInputText(normalizeLineEndings(text));
       setError(null);
       setSnackbar({
         open: true,
