@@ -56,6 +56,23 @@ test.describe('PWA - Manifest and Metadata', () => {
     expect(manifest.icons.length).toBeGreaterThan(0);
   });
 
+  test('should list each icon size separately for any and maskable', async ({ page }) => {
+    const response = await page.goto('/manifest.json');
+    const manifest = await response?.json();
+    const entries = (manifest.icons as { sizes: string; purpose: string }[]).map(
+      (icon) => `${icon.sizes} ${icon.purpose}`
+    );
+
+    // purpose に複数の値をまとめると、Chrome が非推奨として警告し、
+    // 安全領域の余白を取った画像を any でも使うことになる
+    expect(entries.sort()).toEqual([
+      '192x192 any',
+      '192x192 maskable',
+      '512x512 any',
+      '512x512 maskable',
+    ]);
+  });
+
   test('should have correct PWA metadata in HTML', async ({ page }) => {
     await suppressMigrationDialog(page);
     await page.goto('/');
