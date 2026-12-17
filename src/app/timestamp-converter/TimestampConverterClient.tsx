@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Alert, Box, Container, Snackbar, Stack, Typography } from '@mui/material';
 import { Button, Select, TextField } from '@nagiyu/ui';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -82,6 +82,13 @@ export default function TimestampConverterClient() {
     }
   };
 
+  // 入力欄と変換のボタンを form にまとめ、欄の中の Enter でも変換できるようにする。
+  // ボタンが押せないとき (欄が空白だけ) は、ブラウザが Enter での送信を行わない。
+  const handleSubmit = (convert: () => void) => (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    convert();
+  };
+
   const handleCopy = async () => {
     if (!result) {
       return;
@@ -145,7 +152,7 @@ export default function TimestampConverterClient() {
         />
       </Box>
 
-      <Box sx={{ mb: 3 }}>
+      <Box component="form" noValidate onSubmit={handleSubmit(handleConvertSeconds)} sx={{ mb: 3 }}>
         <Box sx={{ mb: 2 }}>
           <TextField
             fullWidth
@@ -159,7 +166,7 @@ export default function TimestampConverterClient() {
         </Box>
         <Button
           variant="solid"
-          onClick={handleConvertSeconds}
+          type="submit"
           disabled={!unixSecondsInput.trim()}
           aria-label="Unix秒を日時に変換する"
         >
@@ -167,7 +174,12 @@ export default function TimestampConverterClient() {
         </Button>
       </Box>
 
-      <Box sx={{ mb: 3 }}>
+      <Box
+        component="form"
+        noValidate
+        onSubmit={handleSubmit(handleConvertMilliseconds)}
+        sx={{ mb: 3 }}
+      >
         <Box sx={{ mb: 2 }}>
           <TextField
             fullWidth
@@ -181,7 +193,7 @@ export default function TimestampConverterClient() {
         </Box>
         <Button
           variant="solid"
-          onClick={handleConvertMilliseconds}
+          type="submit"
           disabled={!unixMillisecondsInput.trim()}
           aria-label="Unixミリ秒を日時に変換する"
         >
@@ -189,7 +201,12 @@ export default function TimestampConverterClient() {
         </Button>
       </Box>
 
-      <Box sx={{ mb: 3 }}>
+      <Box
+        component="form"
+        noValidate
+        onSubmit={handleSubmit(handleConvertDateTime)}
+        sx={{ mb: 3 }}
+      >
         <Box sx={{ mb: 2 }}>
           <TextField
             fullWidth
@@ -203,7 +220,7 @@ export default function TimestampConverterClient() {
         </Box>
         <Button
           variant="solid"
-          onClick={handleConvertDateTime}
+          type="submit"
           disabled={!dateTimeInput.trim()}
           aria-label="日時をUnixタイムスタンプに変換する"
         >
