@@ -25,7 +25,13 @@ const config: Config = {
   modulePathIgnorePatterns: ['<rootDir>/.next/'],
   // Common coverage settings
   coverageDirectory: 'coverage',
-  collectCoverageFrom: ['src/lib/**/*.{ts,tsx}', 'src/types/**/*.{ts,tsx}', '!src/**/*.d.ts'],
+  collectCoverageFrom: [
+    'src/lib/**/*.{ts,tsx}',
+    'src/types/**/*.{ts,tsx}',
+    'src/app/api/**/*.ts',
+    'src/app/sitemap.ts',
+    '!src/**/*.d.ts',
+  ],
   // Coverage thresholds (fail if below 80%)
   coverageThreshold: {
     global: {
