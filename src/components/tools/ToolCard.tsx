@@ -12,8 +12,9 @@ interface ToolCardProps {
 
 export default function ToolCard({ title, description, icon, href, category }: ToolCardProps) {
   return (
-    <Card>
-      <CardActionArea href={href}>
+    // 同じ行に並ぶカードの下端をそろえるため、Grid のセルの高さいっぱいに伸ばす
+    <Card sx={{ height: '100%' }}>
+      <CardActionArea href={href} sx={{ height: '100%' }}>
         <CardContent>
           {/* アイコン */}
           <Box

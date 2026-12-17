@@ -133,6 +133,28 @@ test.describe('Homepage - Responsive Layout', () => {
     expect(await getToolCardColumnCount(page)).toBe(3);
   });
 
+  test('should align card heights within each row on desktop', async ({ page }) => {
+    // 説明文の行数が違うカードが同じ行に並ぶ幅で確かめる
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.waitForLoadState('networkidle');
+
+    const cardLinks = page.locator('[class*="MuiGrid-container"]').first().locator('a[href^="/"]');
+    const boxes = await Promise.all(
+      Array.from({ length: await cardLinks.count() }, (_, i) => cardLinks.nth(i).boundingBox())
+    );
+
+    const rows = new Map<number, number[]>();
+    for (const box of boxes) {
+      expect(box).not.toBeNull();
+      const top = Math.round(box!.y);
+      rows.set(top, [...(rows.get(top) ?? []), box!.height]);
+    }
+
+    for (const heights of rows.values()) {
+      expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(1);
+    }
+  });
+
   test('should display 2-column layout on tablet', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.waitForLoadState('networkidle');

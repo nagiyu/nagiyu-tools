@@ -106,6 +106,7 @@ export default function Base64Client() {
             variant={mode === 'encode' ? 'solid' : 'outline'}
             onClick={() => handleModeChange('encode')}
             aria-label="エンコードモードに切り替える"
+            aria-pressed={mode === 'encode'}
           >
             エンコード
           </Button>
@@ -113,6 +114,7 @@ export default function Base64Client() {
             variant={mode === 'decode' ? 'solid' : 'outline'}
             onClick={() => handleModeChange('decode')}
             aria-label="デコードモードに切り替える"
+            aria-pressed={mode === 'decode'}
           >
             デコード
           </Button>

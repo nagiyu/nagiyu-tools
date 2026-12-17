@@ -137,7 +137,7 @@ export default function HashGeneratorClient() {
             variant="solid"
             onClick={handleGenerate}
             disabled={!inputText}
-            aria-label="入力文字列のハッシュを生成する"
+            aria-label="入力文字列のハッシュ生成"
           >
             ハッシュ生成
           </Button>

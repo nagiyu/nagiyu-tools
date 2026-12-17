@@ -33,5 +33,16 @@ describe('base64', () => {
     it('不正なBase64文字列をデコードするとエラーを返す', () => {
       expect(() => decodeBase64('!not-base64!')).toThrow(ERROR_MESSAGES.DECODE_FAILED);
     });
+
+    it.each(['A===', 'AB=C', '=ABC', 'AB==AB==', 'ABC'])(
+      '末尾以外の = や長さの合わない %s をデコードするとエラーを返す',
+      (value) => {
+        expect(() => decodeBase64(value)).toThrow(ERROR_MESSAGES.DECODE_FAILED);
+      }
+    );
+
+    it('数百万文字の正しいBase64文字列をデコードできる', () => {
+      expect(decodeBase64('QUJD'.repeat(1_500_000))).toBe('ABC'.repeat(1_500_000));
+    });
   });
 });
