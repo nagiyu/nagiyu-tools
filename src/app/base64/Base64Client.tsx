@@ -7,6 +7,7 @@ import ClearIcon from '@mui/icons-material/Clear';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import { readFromClipboard, writeToClipboard } from '@nagiyu/browser';
+import { normalizeLineEndings } from '@/lib/clipboard';
 import { decodeBase64, encodeBase64 } from '@/lib/base64';
 import { SnackbarState } from '@/types/tools';
 
@@ -57,7 +58,7 @@ export default function Base64Client() {
   const handleReadClipboard = async () => {
     try {
       const text = await readFromClipboard();
-      setInputText(text);
+      setInputText(normalizeLineEndings(text));
       setError(null);
       showSnackbar('クリップボードから読み取りました', 'success');
     } catch (err) {
