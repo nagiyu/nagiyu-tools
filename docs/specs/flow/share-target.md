@@ -2,7 +2,7 @@
 sources:
   - public/manifest.json
   - src/app/transit-converter/page.tsx
-sources_hash: cbcaa983ce68e997193b6e6404381c01932ac1d898fc395a2fd61c1512ad0288
+sources_hash: fab4dda75371440b8a213023085843e8e9ba2f4b8c371a0699405ab1d262c57e
 ---
 
 # 共有シートからの取り込み
@@ -29,7 +29,7 @@ sources_hash: cbcaa983ce68e997193b6e6404381c01932ac1d898fc395a2fd61c1512ad0288
 | 表示モード | `standalone` |
 | 向き | `portrait-primary` |
 | 背景色、テーマ色 | `#ffffff`、`#1976d2` |
-| アイコン | 192px と 512px の PNG (`any maskable`) |
+| アイコン | 192px と 512px の PNG。同じ画像を `any` と `maskable` に 1 件ずつ挙げる |
 
 - Service Worker は登録しない。オフライン用のキャッシュを作る処理もない
 - ツールの要件は[乗り換え変換](../../requirements/functional/transit-converter.md)にある

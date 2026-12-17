@@ -225,13 +225,13 @@ export default function TimestampConverterClient() {
           <TextField fullWidth label="UTC（ISO 8601）" value={result?.isoUtc ?? ''} readOnly />
           <TextField
             fullWidth
-            label="Unix タイムスタンプ（秒）"
+            label="Unix 秒"
             value={result ? String(result.unixSeconds) : ''}
             readOnly
           />
           <TextField
             fullWidth
-            label="Unix タイムスタンプ（ミリ秒）"
+            label="Unix ミリ秒"
             value={result ? String(result.unixMilliseconds) : ''}
             readOnly
           />
