@@ -96,6 +96,7 @@ export default function VapidGeneratorPage() {
                 fullWidth
                 multiline
                 minRows={3}
+                label="公開鍵"
                 value={keys?.publicKey ?? ''}
                 placeholder="生成後に公開鍵が表示されます"
                 readOnly
@@ -121,6 +122,7 @@ export default function VapidGeneratorPage() {
                 fullWidth
                 multiline
                 minRows={3}
+                label="秘密鍵"
                 value={keys?.privateKey ?? ''}
                 placeholder="生成後に秘密鍵が表示されます"
                 readOnly

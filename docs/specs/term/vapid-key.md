@@ -2,7 +2,7 @@
 sources:
   - src/app/api/vapid/route.ts
   - src/app/vapid-generator/page.tsx
-sources_hash: cd9d4c7eb7b72e8f8e4dc7534abc530d715fdb6293360e213813ce039c56f9dd
+sources_hash: 6cfd56b8f96612fcfd541186f0c4f1fd3bb1126f90b196ad0c16ec887a746661
 ---
 
 # VAPID キー
