@@ -1,4 +1,5 @@
 import { test, expect, suppressMigrationDialog, fillTransitInput } from './helpers';
+import AxeBuilder from '@axe-core/playwright';
 /**
  * chromium-mobile プロジェクトは `@nagiyu/playwright-config` 側で `serviceWorkers: 'block'` を
  * 設定済みだが、chromium-desktop / webkit-mobile は未設定という非対称がある。
@@ -145,10 +146,10 @@ test.describe('Accessibility Tests - Transit Converter @a11y', () => {
 
   test('should have proper form labels', async ({ page }) => {
     // Check for textarea labels using more specific selectors to avoid matching guide content
-    const inputSection = page.getByRole('heading', { name: '入力', level: 6 }).locator('..');
+    const inputSection = page.getByRole('heading', { name: '入力', level: 2 }).locator('..');
     await expect(inputSection).toBeVisible();
 
-    const outputSection = page.getByRole('heading', { name: '出力', level: 6 }).locator('..');
+    const outputSection = page.getByRole('heading', { name: '出力', level: 2 }).locator('..');
     await expect(outputSection).toBeVisible();
   });
 
@@ -281,4 +282,32 @@ test.describe('Accessibility Tests - WCAG 2.1 Specific Checks @a11y', () => {
 
     expect(accessibilityScanResults.violations).toEqual([]);
   });
+});
+
+test.describe('Accessibility Tests - Heading Order @a11y', () => {
+  // heading-order は best-practice のタグにあり、WCAG のタグで絞る既定の検査には入らないため、
+  // ルールを名指しして見出しの階層の飛びを検出する
+  const TOOL_PATHS = [
+    '/base64',
+    '/url-encoder',
+    '/json-formatter',
+    '/hash-generator',
+    '/timestamp-converter',
+    '/vapid-generator',
+    '/transit-converter',
+  ];
+
+  for (const path of TOOL_PATHS) {
+    test(`should not skip heading levels on ${path}`, async ({ page }) => {
+      await suppressMigrationDialog(page);
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+
+      const accessibilityScanResults = await new AxeBuilder({ page })
+        .withRules(['heading-order'])
+        .analyze();
+
+      expect(accessibilityScanResults.violations).toEqual([]);
+    });
+  }
 });

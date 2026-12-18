@@ -88,7 +88,7 @@ export default function VapidGeneratorPage() {
 
         <Stack spacing={3}>
           <Box>
-            <Typography variant="subtitle1" gutterBottom>
+            <Typography variant="subtitle1" component="h2" gutterBottom>
               公開鍵（Public Key）
             </Typography>
             <Box sx={{ mb: 1.5 }}>
@@ -113,7 +113,7 @@ export default function VapidGeneratorPage() {
           </Box>
 
           <Box>
-            <Typography variant="subtitle1" gutterBottom>
+            <Typography variant="subtitle1" component="h2" gutterBottom>
               秘密鍵（Private Key）
             </Typography>
             <Box sx={{ mb: 1.5 }}>
