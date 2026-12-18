@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Alert,
   Box,
@@ -30,6 +30,7 @@ type ErrorField = 'unixSeconds' | 'unixMilliseconds' | 'dateTime' | null;
 export default function TimestampConverterClient() {
   const [timeZone, setTimeZone] = useState<string>(DEFAULT_TIMEZONE);
   const [unixSecondsInput, setUnixSecondsInput] = useState<string>('');
+  const inputRef = useRef<HTMLInputElement>(null);
   const [unixMillisecondsInput, setUnixMillisecondsInput] = useState<string>('');
   const [dateTimeInput, setDateTimeInput] = useState<string>('');
   const [result, setResult] = useState<TimestampConversionResult | null>(null);
@@ -119,6 +120,8 @@ export default function TimestampConverterClient() {
     setResult(null);
     setErrorMessage(null);
     setErrorField(null);
+    // 「クリア」は押した直後に自身が無効になり、フォーカスが body へ落ちる。続けて入力できるよう入力欄へ移す。
+    inputRef.current?.focus();
   };
 
   const handleSnackbarClose = () => {
@@ -158,6 +161,7 @@ export default function TimestampConverterClient() {
         <TextField
           fullWidth
           label="Unix タイムスタンプ（秒）"
+          inputRef={inputRef}
           placeholder="例: 1700000000"
           value={unixSecondsInput}
           onChange={(event) => setUnixSecondsInput(event.target.value)}

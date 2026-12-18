@@ -2,7 +2,7 @@
 sources:
   - src/app/hash-generator/HashGeneratorClient.tsx
   - src/lib/hash.ts
-sources_hash: a019fd6357283483c51772157450037e005090b48cc898865c0317b9230a5a35
+sources_hash: 509187cdf9588f3bcf8bc74801752b15ea7bc4c8b5760a5a63098aeaeaed31a9
 ---
 
 # ハッシュ生成ツール
@@ -48,7 +48,7 @@ sources_hash: a019fd6357283483c51772157450037e005090b48cc898865c0317b9230a5a35
 | 「クリップボードから読み取り」 | [クリップボード操作](../term/clipboard-actions.md)のとおり、入力欄を置き換える |
 | 「ハッシュ生成」 | 上のとおり計算して、出力欄に入れる。「ハッシュを生成しました」(成功) |
 | 「コピー」 | 出力欄の文字列を[クリップボードへ書く](../term/clipboard-actions.md) |
-| 「クリア」 | 入力・出力・エラーを消す。アルゴリズムは変えない |
+| 「クリア」 | 入力・出力・エラーを消し、入力欄にフォーカスを移す。アルゴリズムは変えない |
 
 API は呼ばない。
 

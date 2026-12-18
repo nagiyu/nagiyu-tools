@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, Box, Container, Snackbar, Stack, Typography } from '@mui/material';
 import { Button, TextField } from '@nagiyu/ui';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -15,6 +15,7 @@ type Mode = 'encode' | 'decode';
 export default function UrlEncoderClient() {
   const [mode, setMode] = useState<Mode>('encode');
   const [inputText, setInputText] = useState<string>('');
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
   const [outputText, setOutputText] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [snackbar, setSnackbar] = useState<SnackbarState>({
@@ -78,6 +79,8 @@ export default function UrlEncoderClient() {
     setInputText('');
     setOutputText('');
     setError(null);
+    // 「クリア」は押した直後に自身が無効になり、フォーカスが body へ落ちる。続けて入力できるよう入力欄へ移す。
+    inputRef.current?.focus();
   };
 
   const handleSnackbarClose = () => {
@@ -125,6 +128,7 @@ export default function UrlEncoderClient() {
             multiline
             rows={8}
             label={mode === 'encode' ? 'テキスト' : 'URLエンコード文字列'}
+            inputRef={inputRef}
             placeholder={
               mode === 'encode'
                 ? 'エンコードする文字列を入力してください...'

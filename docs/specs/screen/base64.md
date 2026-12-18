@@ -2,7 +2,7 @@
 sources:
   - src/app/base64/Base64Client.tsx
   - src/lib/base64.ts
-sources_hash: 4c4641267fb423192707aff1d45b86197e78e7edaf99f6e0032e5e87d399ff8c
+sources_hash: 23d3c5e8996a94f4dab6211f5a3f43d1a5941f6e1e6b1f11089953c457cd21c5
 ---
 
 # Base64 エンコーダー / デコーダー
@@ -64,7 +64,7 @@ sources_hash: 4c4641267fb423192707aff1d45b86197e78e7edaf99f6e0032e5e87d399ff8c
 | 「クリップボードから読み取り」 | [クリップボード操作](../term/clipboard-actions.md)のとおり、入力欄を置き換える |
 | 変換のボタン | 上のとおり変換して、出力欄に入れる |
 | 「コピー」 | 出力欄の文字列を[クリップボードへ書く](../term/clipboard-actions.md) |
-| 「クリア」 | 入力・出力・エラーを消す。モードは変えない |
+| 「クリア」 | 入力・出力・エラーを消し、入力欄にフォーカスを移す。モードは変えない |
 
 API は呼ばない。
 

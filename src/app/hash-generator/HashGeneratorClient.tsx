@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Alert,
   Box,
@@ -22,6 +22,7 @@ import { SnackbarState } from '@/types/tools';
 export default function HashGeneratorClient() {
   const [algorithm, setAlgorithm] = useState<HashAlgorithm>('SHA-256');
   const [inputText, setInputText] = useState<string>('');
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const [outputText, setOutputText] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [snackbar, setSnackbar] = useState<SnackbarState>({
@@ -79,6 +80,8 @@ export default function HashGeneratorClient() {
     setInputText('');
     setOutputText('');
     setError(null);
+    // 「クリア」は押した直後に自身が無効になり、フォーカスが body へ落ちる。続けて入力できるよう入力欄へ移す。
+    inputRef.current?.focus();
   };
 
   const handleSnackbarClose = () => {
@@ -114,6 +117,7 @@ export default function HashGeneratorClient() {
           multiline
           rows={8}
           label="テキスト"
+          inputRef={inputRef}
           placeholder="ハッシュ化する文字列を入力してください..."
           value={inputText}
           onChange={(event) => setInputText(event.target.value)}

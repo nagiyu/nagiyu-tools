@@ -5,7 +5,7 @@ sources:
   - src/lib/parsers/transitParser.ts
   - src/lib/formatters/formatters.ts
   - src/types/tools.ts
-sources_hash: 9f2d155e1031ef0a74caa4c9c9d086c619b7eb20114665281d9aa8c5eb5d6fe8
+sources_hash: 43c4565d588e89d8a0cc37776616a626b12131e577d451dd81863b34db07798a
 ---
 
 # 乗り換え変換ツール
@@ -109,7 +109,7 @@ sources_hash: 9f2d155e1031ef0a74caa4c9c9d086c619b7eb20114665281d9aa8c5eb5d6fe8
 | 「クリップボードから読み取り」 | [クリップボード操作](../term/clipboard-actions.md)のとおり、入力欄を置き換える |
 | 「変換」 | 上の順に確かめ、解析して出力欄に整形結果を入れる |
 | 「コピー」 | 出力欄の文字列を[クリップボードへ書く](../term/clipboard-actions.md) |
-| 「クリア」 | 入力・出力・エラーを消す。表示設定は変えない |
+| 「クリア」 | 入力・出力・エラーを消し、入力欄にフォーカスを移す。表示設定は変えない |
 
 API は呼ばない。
 

@@ -2,7 +2,7 @@
 sources:
   - src/app/url-encoder/UrlEncoderClient.tsx
   - src/lib/url-encoder.ts
-sources_hash: bd25930e60e0f52e35b8f6046cef5b19bad958e58396de13c78c72a5bd1037bb
+sources_hash: 2f7abf42ba154285a627a5935cae4247bd5b95a09341bf7bf69bece94b828374
 ---
 
 # URL エンコーダー / デコーダー
@@ -61,7 +61,7 @@ sources_hash: bd25930e60e0f52e35b8f6046cef5b19bad958e58396de13c78c72a5bd1037bb
 | 「クリップボードから読み取り」 | [クリップボード操作](../term/clipboard-actions.md)のとおり、入力欄を置き換える |
 | 変換のボタン | 上のとおり変換して、出力欄に入れる |
 | 「コピー」 | 出力欄の文字列を[クリップボードへ書く](../term/clipboard-actions.md) |
-| 「クリア」 | 入力・出力・エラーを消す。モードは変えない |
+| 「クリア」 | 入力・出力・エラーを消し、入力欄にフォーカスを移す。モードは変えない |
 
 API は呼ばない。
 
