@@ -6,7 +6,7 @@ sources:
   - src/lib/formatters/formatters.ts
   - src/lib/displaySettings.ts
   - src/types/tools.ts
-sources_hash: 6e136946a9be2a609c16e111f6fc37cbdc124fa6b4c4e715754efe248ed23c38
+sources_hash: a16b7e963796406adefb291d2ff9f54981b2f5566375be018914cdded5820ff5
 ---
 
 # 乗り換え変換ツール
