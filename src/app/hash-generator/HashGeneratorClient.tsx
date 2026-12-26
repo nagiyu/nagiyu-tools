@@ -6,7 +6,8 @@ import { Button, Select, TextField } from '@nagiyu/ui';
 import ClearIcon from '@mui/icons-material/Clear';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import ContentPasteIcon from '@mui/icons-material/ContentPaste';
-import { readFromClipboard, writeToClipboard } from '@nagiyu/browser';
+import { writeToClipboard } from '@nagiyu/browser';
+import { readClipboardText } from '@/lib/clipboard';
 import { generateHash, HASH_ALGORITHMS, HashAlgorithm } from '@/lib/hash';
 import { SnackbarState } from '@/types/tools';
 
@@ -45,7 +46,7 @@ export default function HashGeneratorClient() {
 
   const handleReadClipboard = async () => {
     try {
-      const text = await readFromClipboard();
+      const text = await readClipboardText();
       setInputText(text);
       setError(null);
       showSnackbar('クリップボードから読み取りました', 'success');

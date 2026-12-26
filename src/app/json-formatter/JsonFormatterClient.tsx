@@ -8,7 +8,8 @@ import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { SnackbarState } from '@/types/tools';
 import { formatJson, minifyJson } from '@/lib/formatters/jsonFormatter';
-import { readFromClipboard, writeToClipboard } from '@nagiyu/browser';
+import { writeToClipboard } from '@nagiyu/browser';
+import { readClipboardText } from '@/lib/clipboard';
 
 export default function JsonFormatterClient() {
   const [inputText, setInputText] = useState<string>('');
@@ -74,7 +75,7 @@ export default function JsonFormatterClient() {
 
   const handleReadClipboard = async () => {
     try {
-      const text = await readFromClipboard();
+      const text = await readClipboardText();
       setInputText(text);
       setError(null);
       setSnackbar({
